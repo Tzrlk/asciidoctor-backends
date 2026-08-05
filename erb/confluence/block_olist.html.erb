@@ -1,0 +1,13 @@
+<%#encoding:UTF-8%><%
+%><ol><%
+  items.each do |item|
+    if item.blocks? %>
+      <li>
+        <%= item.content.gsub(/^/, '    ') %>
+      </li><%
+  else %>
+      <li><%= item.text %></li><%
+  end
+  end
+%></ol><%
+%>

@@ -1,0 +1,9 @@
+<%#encoding:UTF-8%><%
+%><p><%
+  if blocks? %>
+<%= content.gsub(/^/, '  ') %><%
+  else
+%><%= content %><%
+  end
+%></p><%
+%>

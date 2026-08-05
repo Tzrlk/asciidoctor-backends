@@ -1,0 +1,59 @@
+<%#encoding:UTF-8%><%
+case @type
+  when :xref
+    fancy = true
+    text ||= @document
+      .references[:ids]
+      .fetch(@target, %[[#{@target}]])
+      .tr_s("\n", ' ')
+  when :ref
+    fancy = false
+    text = reftext
+  when :bibref
+    fancy = true
+    text = "[#{@target}]"
+  else
+    fancy = false
+    text = @text
+end
+# attr: :refid, :window
+# _: role
+if !fancy
+  %><a href="<%= @target %>"<%
+  if role
+    %> class="<%= role %>"<%
+  end
+  if attr? :window
+    %> target="<%= attr :window %>"<%
+  end
+  %>><%= text %></a><%
+else
+  %><ac:link<%
+  if attr? :anchor
+    %> ac:anchor="<%= attr :anchor %>"<%
+  end
+  %>><%
+  if attr?(:page) || attr?(:space)
+    %><ri:page<%
+    if attr? :page
+      %> ri:content-title="<%= attr :page %>"<%
+    end
+    if attr? :space
+      %> ri:space-key="<%= attr :space %>"<%
+    end
+    %> /><% end
+  if attr? :attachment
+    %><ri:attachment ri:filename="<%= attr :attachment %>" /><%
+  end
+  if text
+    if text.include?('<') && text.include?('>')
+      # The markup tags permitted within the <ac:link-body> are <b>, <strong>,
+      # <em>, <i>, <code>, <tt>, <sub>, <sup>, <br> and <span>.
+      %><ac:link-body><%= text %></ac:link-body><%
+    else
+      %><ac:plain-text-link-body><![CDATA[<%= text %>]]></ac:plain-text-link-body><%
+    end
+  end
+  %></ac:link><%
+end
+%>
