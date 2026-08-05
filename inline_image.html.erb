@@ -1,0 +1,28 @@
+<%#encoding:UTF-8%><%
+  # https://confluence.atlassian.com/doc/confluence-storage-format-790796544.html#ConfluenceStorageFormat-Images
+  %><ac:image<%
+    [
+        :align,
+        :border,
+        :class,
+        :title,
+        :style,
+        :thumbnail,
+        :alt,
+        :height,
+        :width,
+        :vspace,
+        :hspace,
+    ].each do |attr_name|
+      next unless attr? attr_name
+      %> ac:<%= attr_name %>="<%= attr attr_name %>"<%
+    end
+  %>><%
+  if attr? :attachment
+    %><ri:attachment ri:filename="<%= attr :attachment %>" /><%
+  end
+  if @target
+    %><ri:url ri:value="<%= @target %>" /><%
+  end
+  %></ac:image><%
+%>

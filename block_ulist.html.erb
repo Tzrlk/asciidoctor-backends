@@ -1,0 +1,32 @@
+<%#encoding:UTF-8%><%
+if option? :checklist
+  %><ac:task-list><%
+  items.each do |item| %>
+  <ac:task>
+    <ac:task-status><%
+        %><%= item.attr? :checked ? 'complete' : 'incomplete' %><%
+      %></ac:task-status><%
+      if item.blocks? %>
+    <ac:task-body>
+<%= item.content.gsub(/^/, '        ') %>
+    </ac:task-body><%
+      else %>
+    <ac:task-body><%= item.text %></ac:task-body><%
+      end %>
+  </ac:task><%
+  end
+  %></ac:task-list><%
+else
+%><ul><%
+  items.each do |item|
+    if item.blocks? %>
+  <li>
+  <%= item.content.gsub(/^/, '    ') %>
+  </li><%
+    else %>
+  <li><%= item.text %></li><%
+    end
+  end
+  %></ul><%
+end
+%>
